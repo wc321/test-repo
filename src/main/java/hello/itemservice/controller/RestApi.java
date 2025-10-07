@@ -73,9 +73,6 @@ public class RestApi {
         response.put("isSucess", "ture");
         response.put("introduceBody",introduceBody);
 
-//        return ResponseEntity.ok(response);
-
-//        return new ResponseEntity<>(response, HttpStatus.OK);
         return ResponseEntity.ok(response);
 
     }
