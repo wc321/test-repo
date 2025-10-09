@@ -76,6 +76,19 @@ public class RestApi {
         return ResponseEntity.ok(response);
 
     }
+    @GetMapping("/get-introduce-v6")
+    public ResponseEntity<Map<String, String>> getIntroduceV6() {
+
+        IntroduceBody introduceBody = new IntroduceBody();
+        introduceBody.setDescription("my introduce");
+
+        Map<String, String> response = new HashMap<>();
+
+        response.put("isSucess", "ture");
+
+        return ResponseEntity.ok(response);
+
+    }
 
     @Setter
     @Getter
