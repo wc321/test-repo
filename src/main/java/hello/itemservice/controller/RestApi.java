@@ -84,7 +84,7 @@ public class RestApi {
 
         Map<String, String> response = new HashMap<>();
 
-        response.put("isSucess", "true");
+        response.put("status", "true");
 
         return ResponseEntity.ok(response);
 
