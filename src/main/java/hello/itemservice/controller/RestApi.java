@@ -1,30 +1,28 @@
 package hello.itemservice.controller;
 
 
+import hello.itemservice.entity.IntroduceBody;
+import hello.itemservice.repository.IntroduceRepository;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.HandlerMapping;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
+@RequiredArgsConstructor
 public class RestApi {
 
-    private final HandlerMapping resourceHandlerMapping;
-
-    public RestApi(@Qualifier("resourceHandlerMapping") HandlerMapping resourceHandlerMapping) {
-        this.resourceHandlerMapping = resourceHandlerMapping;
-    }
-
+    private final IntroduceRepository introduceRepository;
+    
     @GetMapping("/get-introduce-v1")
     public IntroduceBody getIntroduceV1() {
 
@@ -79,22 +77,20 @@ public class RestApi {
     @GetMapping("/get-introduce-v6")
     public ResponseEntity<Map<String, String>> getIntroduceV6() {
 
-        IntroduceBody introduceBody = new IntroduceBody();
-        introduceBody.setDescription("my introduce");
+        List<IntroduceBody> introduceList = introduceRepository.findAll();
 
         Map<String, String> response = new HashMap<>();
 
-        response.put("status", "true");
+        if (!introduceList.isEmpty()) {
+            IntroduceBody introduceBody = introduceList.get(0);// 예시: 첫 번째 값만 사용
+            response.put("status", "true");
+            response.put("description", introduceBody.getDescription());
+        } else {
+            response.put("status", "false");
+            response.put("description", "No data found");
+        }
 
         return ResponseEntity.ok(response);
-
-    }
-
-    @Setter
-    @Getter
-    static class IntroduceBody {
-
-        private String description;
 
     }
 

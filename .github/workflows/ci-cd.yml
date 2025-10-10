@@ -56,6 +56,10 @@ jobs:
             echo TAG=${{ github.sha }} > .env; \
             echo DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }} >> .env; \
             echo IMAGE_NAME=${{ secrets.IMAGE_NAME }} >> .env; \
+            echo MYSQL_ROOT_PASSWORD=${{ secrets.MYSQL_ROOT_PASSWORD }} >> .env; \
+            echo MYSQL_DATABASE=${{ secrets.MYSQL_DATABASE }} >> .env; \
+            echo MYSQL_USER=${{ secrets.MYSQL_USER }} >> .env; \
+            echo MYSQL_PASSWORD=${{ secrets.MYSQL_PASSWORD }} >> .env; \
             # docker login on remote if image is private
             echo '${{ secrets.DOCKERHUB_TOKEN }}' | docker login --username '${{ secrets.DOCKERHUB_USERNAME }}' --password-stdin || true; \
             docker compose pull || true; \
